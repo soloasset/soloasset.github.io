@@ -71,7 +71,7 @@
 .pg-quote .thanks .recap dt{font-weight:600}
 .pg-quote .thanks .sec-cta .btn{white-space:normal}
 /* 2026-12-25 customized quotations: the totals table (subtotal, HST, total) and the one-line print header */
-.pg-quote .q-totals{border-collapse:collapse;width:100%;max-width:360px;margin:4px 0 0;font-size:16px}
+.pg-quote .q-totals{border-collapse:collapse;width:100%;margin:4px 0 0;font-size:16px}   /* round 6 (2-4 #12, GA-2 R10): the amounts line up with the item prices */
 .pg-quote .q-totals th{font-weight:400;text-align:left;padding:6px 12px 6px 0;color:var(--text)}
 .pg-quote .q-totals td{text-align:right;padding:6px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pg-quote .q-totals .q-total th,.pg-quote .q-totals .q-total td{font-weight:600;border-top:1px solid var(--line);padding-top:8px}
@@ -167,8 +167,8 @@
 .pg-quote :is(.q-pick-list,.sum-items,.recap) li small{display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:1.45;color:var(--text)}
 .pg-quote .q-flash{margin:-8px 0 18px;padding:10px 14px;border-radius:var(--radius-input);background:var(--ivory);font-size:15px;font-weight:600;color:var(--ink)}
 .pg-quote .q-prog{scroll-margin-top:calc(var(--nav-h) + 16px)}
-.pg-quote .thanks-h{font-size:clamp(30px,7vw,52px);line-height:1.1;letter-spacing:-.03em;max-width:none;margin:0}
-@media print{.pg-quote .summary,.pg-quote .q-recap{display:none!important}.pg-quote .thanks{box-shadow:none;border:0}.pg-quote .print-head{display:block;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}}
+.pg-quote .thanks-h{font-size:clamp(30px,7vw,52px);line-height:1.1;letter-spacing:-.03em;max-width:none;margin:0;overflow-wrap:anywhere}   /* round 6 (2-4 #14): a long single-word name never scrolls sideways */
+@media print{.pg-quote .summary,.pg-quote .q-recap{display:none!important}.pg-quote .thanks{box-shadow:none;border:0;padding:0}.pg-quote .recap > div{padding:6px 0}.pg-quote .thanks .h3s{margin-top:16px}.pg-quote .thanks p{margin-top:8px}.pg-quote .print-head{display:block;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}}
 
 /* ============ 2. PHONE (base; judged at 320, 360 and 390 wide) ============ */
 .pg-quote .q-wrap{padding-block:24px 48px;gap:0}
@@ -334,3 +334,9 @@ html.lb-open,html:has(dialog[open]){overflow:hidden}   /* M6: the page never scr
 .pg-gallery .pills[hidden]{display:none}
 .pg-quote .q-recap dd.col .linkbtn{display:flex;align-items:center;min-height:44px;margin-left:auto;width:max-content}   /* round 5 Q11: Edit right-aligned like the other rows */
 .pg-quote .auto-k .linkbtn{display:inline-flex;align-items:center;min-height:44px;font-size:14px}   /* round 5 V1 */
+.pg-quote .auto-k .nw{white-space:nowrap}   /* round 6 (2-4 #17): "· Remove" stays with its words */
+.pg-quote .q-lines small{display:block;font-size:14px;line-height:1.45;color:var(--text);margin-top:2px}   /* round 6: what a bundle holds, and the wrap details, under the line */
+.pg-quote .q-lines em{align-self:start;padding-top:2px;text-align:right}
+.pg-quote .q-lines em.long{max-width:46%;white-space:normal}   /* "From $500, confirmed when you choose" wraps; money never does */
+.pg-quote .err .q-mail .btn+.btn{margin-left:8px}
+@media (max-width:479px){.pg-quote .err .q-mail .btn+.btn{margin:8px 0 0;display:inline-flex}}

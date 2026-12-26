@@ -453,6 +453,7 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.015em}
 .micro .mx-s,.eyebrow .ey-s{display:none}   /* round 5 P9/G4: the short forms, under 360 px only */
 @media (max-width:359px){.micro .mx-l,.micro .mx-x,.eyebrow .ey-l{display:none}.micro .mx-s,.eyebrow .ey-s{display:inline-flex}}
 .quiet.nw{white-space:nowrap}   /* round 5 D13 */
+.dk-txt{display:none}   /* round 6 GA-2 R3: a shorter phone form of a headline or lead (.ph-txt), the full form on desktop (.dk-txt) */
 .hero-cta .quiet.ph-on{margin-top:6px}   /* round 2 C3: the page's own quiet link under the pill on phones */
 .from-line{margin-top:8px;font-size:clamp(12px,3.6vw,14px);font-weight:500;color:var(--ink);white-space:nowrap;word-spacing:-.15em}   /* round 3 C17: the three from-prices, phones only */
 h1{text-wrap:balance}   /* round 2 C13 */
@@ -615,6 +616,7 @@ body.qs-on{padding-bottom:76px}
   .micro{justify-content:flex-start;margin-top:20px;max-width:none}
   .micro .ph,.from-line,.hero-cta .ph-only{display:none}   /* round 3 C12/C17: phone-only link and price line */
   .micro .ph{display:none}   /* round 2 C4: the strip carries before HST and the delivery fee on desktop */
+  .dk-txt{display:inline}.ph-txt{display:none}   /* round 6 GA-2 R3: desktop keeps the full headline and lead */
   h1{text-wrap:wrap}
   .hero-card{display:block;max-width:520px;width:100%;justify-self:end}
   .hero + .sec{padding-top:40px}

@@ -656,7 +656,8 @@
       var nm = (pickNames && c.pick) || ((c.sugg ? sugLabel + ': ' : '') + c.name);
       var more = detail && c.contains ? '<small>Includes: ' + esc(c.contains) + '.' + (c.saving ? ' ' + esc(c.saving) + '.' : '') + '</small>' : '';
       if (c.free) more += '<small>' + esc(each(c)) + '</small>';   /* round 3 A11: "$0, free with the medium wrap" under the name */
-      if (detail && c.auto) more += '<small class="auto-k">Suggested for you, not chosen · <button type="button" class="linkbtn" data-unkeep>Remove</button></small>';   /* round 5 V1 */
+      /* round 5 V1; round 6 (2-4 #3, #17): the marker also in the desktop summary (its × removes), and "· Remove" stays on one line */
+      if (c.auto) more += '<small class="auto-k">Suggested for you, not chosen' + (detail ? '<span class="nw"> · <button type="button" class="linkbtn" data-unkeep>Remove</button></span>' : '') + '</small>';
       return '<li><span>' + esc(nm) + more + '</span><em>' + (c.free ? '' : esc(each(c))) + '</em>' +
         (removable ? '<button type="button" class="rm" data-rm="' + k + '" aria-label="Remove ' + esc(c.name) + '">&times;</button>' : '') + '</li>';
     }).join('');
@@ -669,6 +670,13 @@
   function barSugg(c) {   /* round 5 B10: the phone sticky bar names the tag and the price only */
     var lab = c.input && c.input.closest ? c.input.closest('label') : null, tg = lab ? lab.querySelector('.tag') : null;
     return (tg && tg.firstChild ? tg.firstChild.textContent.trim() : c.name) + ' ' + each(c);
+  }
+  function barLine(list) {   /* round 6 (2-4 #15): the slim bar never cuts; "$1,697 + 1 on request" when something is open */
+    if (!list.length) return '';
+    var tt = total(list);
+    if (!tt.sum) return PRICE_ON_REQUEST;
+    if (!tt.open) return (tt.from ? 'From ' : '') + money(tt.sum) + ' before HST';
+    return (tt.from ? 'From ' : '') + money(tt.sum) + ' + ' + tt.open + ' on request';
   }
   var pickBox = form.querySelector('[data-q-pick]'), pickList = form.querySelector('[data-q-pick-list]');
   /* Round 4 Q3: Next sits 2 to 3 screens down on questions 3 and 4. Phones: a slim sticky bar with the subtotal and the same Next
@@ -727,7 +735,7 @@
     var co = val('company');   /* round 3 A9 */
     setText('[data-sum="company"]', co); document.querySelector('[data-sum-co]').hidden = !co;
     setText('[data-rc="company"]', co); document.querySelector('[data-rc-co]').hidden = !co;
-    if (qsSub) setLabel(qsSub, os ? barSugg(list[0]) : (totalLine(all) || ''));   /* round 4 Q3; round 5 G7/B10: "Most popular $1,397", the price always shows */
+    if (qsSub) setLabel(qsSub, os ? barSugg(list[0]) : barLine(all));   /* round 4 Q3; round 5 G7/B10: "Our pick $1,397", the price always shows */
     if (qSub) { setLabel(qSub, onlySugg(list) ? suggLine(list[0]) : totalLine(all)); qSub.classList.toggle('only-sugg', onlySugg(list)); if (steps[2]) steps[2].classList.toggle('fresh-sugg', onlySugg(list));   /* round 3 A22: small phones fold the extras until something is chosen */ qSub.hidden = (cur !== 2 && cur !== SHAPE) || !list.length; }   /* round 3 C8: the subtotal above Next */
     var real = chosen(true);
     if (qCarry) {   /* phones: what was carried in, with its price (round 1 A15), on the first two questions */
@@ -796,7 +804,9 @@
         })[0];
         if (pr) { on = true; holder = pr.getAttribute('data-name'); }
       }
-      var txt = on ? 'Already in ' + holder + '. Keep it only if you want a second ' + h.getAttribute('data-noun') + '.' : '';
+      /* round 6 (2-4 #16): the bundle holds 2 machines; the 4-machine single is "4 more", not "a second set" */
+      var four = on && o && /sparks-4$/.test(o.value) && !/4 machines/.test(holder);
+      var txt = on ? (four ? holder + ' already has 2 spark machines. Keep this only if you want 4 more.' : 'Already in ' + holder + '. Keep it only if you want a second ' + h.getAttribute('data-noun') + '.') : '';
       h.hidden = !on; setLabel(h, txt);
     });
   }
@@ -829,13 +839,13 @@
     return cands.filter(function (r) { return bundleKey(r) === k; })[0] || null;
   }
   function offerSwitch(el, r) {
-    say(el, r.getAttribute('data-name') + ' has the same items for ' + money(+r.getAttribute('data-price')) + '. Switch?', { label: 'Switch to ' + r.getAttribute('data-swap'), run: function () {
+    say(el, r.getAttribute('data-name') + ' has the same items for ' + money(+r.getAttribute('data-price')) + '. Switch?', { label: 'Switch to ' + (r.getAttribute('data-swap') || r.getAttribute('data-name')), run: function () {   /* round 6 GA-2 R2: the pair has no data-swap */
       form.querySelectorAll('.sub-opts input:checked').forEach(function (o) { o.checked = false; });
       form.querySelectorAll('input[name=service]:checked').forEach(function (x) { x.checked = false; });
       if (isBundle(r)) { r.checked = true; if (bDisc) bDisc.open = true; }
       else { clearBundle(); var nb = bundleRadio('none'); if (nb) nb.checked = true; r.checked = true; var bs = svcBox(r.name.replace(/-opt$/, '')); if (bs) bs.checked = true; }
       suggested = false; autoKept = false;
-      changed(); sayQ3('Switched to ' + r.getAttribute('data-swap') + '.');
+      changed(); sayQ3('Switched to ' + (r.getAttribute('data-swap') || r.getAttribute('data-name')) + '.');
       var q = q3msg && q3msg.querySelector ? q3msg : null; if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: false }); }
     } });
   }
@@ -1025,20 +1035,41 @@
   });
 
   /* The thank-you after a send (round 1 A13): kept for this tab, so a reload of #sent shows it again and never sends twice */
+  /* round 6 (2-4 #1, GA-2 R5/R6/R11): the quotation paints the backend's lines (name, amount, what a bundle holds, the wrap
+     details with their own "price on request"), the same words the email carries; the page's own list is only the fallback */
+  function linesHtml(q, auto) {
+    return q.lines.map(function (l, k) {
+      var rows = l.rows && l.rows.length ? '<small>' + l.rows.map(esc).join('<br>') + '</small>' : '';
+      if (auto && k === 0 && /^Bundle: /.test(l.name)) rows += '<small class="auto-k">Suggested for you, kept with Next</small>';
+      return '<li><span>' + esc(l.name.replace(/^Bundle: /, '')) + rows + '</span><em' + ((l.amount || '').length > 18 ? ' class="long"' : '') + '>' + esc(l.amount || '') + '</em></li>';
+    }).join('');
+  }
   function showThanks(r) {
     sent = true;
     document.querySelector('[data-thanks-name]').textContent = r.name ? ', ' + r.name : '';
     document.querySelector('[data-thanks-id]').textContent = r.id;
     document.querySelector('[data-thanks-email]').textContent = r.email;
+    var em2 = document.querySelector('[data-thanks-email2]'); if (em2) em2.textContent = r.email;
+    var tm = document.querySelector('[data-t-mail]'), tn = document.querySelector('[data-t-nomail]');
+    if (tm && tn) { tm.hidden = r.client_sent === false; tn.hidden = r.client_sent !== false; }   /* round 6 (2-4 #8): only the lead went */
+    document.title = 'Quotation ' + r.id + ' · ' + document.title.replace(/^.*· /, '');   /* round 6 (2-4 #11): the saved PDF is named by the quotation */
+    var h1 = document.querySelector('main h1.sr'); if (h1) h1.textContent = 'Your quotation';
     /* 2026-12-25 customized quotations: the figures come from the backend (the same ones the email carries); an older
        backend without `quote` leaves the totals row hidden and the subtotal line stands */
     var q = r.quote, tb = document.querySelector('[data-recap-totals]');
     document.querySelector('[data-thanks-date]').textContent = q && q.date ? nice(q.date) : r.date;
+    var nb = document.querySelector('[data-thanks-nb]'); if (nb && q && q.not_booking_line) nb.textContent = q.not_booking_line;
+    if (q && q.lines) { r.items = linesHtml(q, r.auto); r.total = ''; r.wrap = ''; r.shape = ''; }   /* the wrap details already sit under their line */
     if (q && q.priced) {
-      setText('[data-qt="subtotal"]', money2(q.subtotal)); setText('[data-qt="hst"]', money2(q.hst)); setText('[data-qt="total"]', money2(q.total));
-      setText('[data-qt="open"]', q.open ? OPEN_LINE.replace('{n}', q.open === 1 ? '1 item' : q.open + ' items') : '');
+      setText('[data-qt="subtotal"]', money2(q.subtotal)); setText('[data-qt="hst"]', q.hst_line || money2(q.hst)); setText('[data-qt="total"]', money2(q.total));
+      setText('[data-qt="total-label"]', q.total_label || 'Total');
+      setText('[data-qt="open"]', q.open ? (q.open_line || OPEN_LINE.replace('{n}', q.open === 1 ? '1 item' : q.open + ' items').replace('{names}', (q.open_names || []).join(', '))) : '');
       tb.hidden = false;
-      r.total = '';   /* the totals table replaces the "Subtotal ... before HST" line */
+      document.querySelector('[data-recap-totals] table').hidden = false;
+    } else if (q && q.open && q.none_priced_line) {   /* round 6 (2-4 #13, GA-2 R8): nothing priced yet, one plain line instead of $0.00 totals */
+      setText('[data-qt="open"]', q.none_priced_line);
+      document.querySelector('[data-recap-totals] table').hidden = true;
+      tb.hidden = false;
     } else tb.hidden = true;
     document.querySelector('[data-recap="date"]').textContent = r.date;
     document.querySelector('[data-recap="venue"]').textContent = r.venue;
@@ -1187,6 +1218,7 @@
       'Options: ' + (list.length ? list.map(function (c) { return c.name + ' (' + each(c) + ')'; }).join('; ') : 'not chosen yet')];
     var bw = list.filter(function (c) { return c.wrapSize; })[0];   /* round 2 A11: the bundle's wrap size, as in the lead email */
     if (wl) lines.push((bw ? bw.wrapSize + ' · ' : 'Floor wrap: ') + wl + (p.shape_notes ? '. ' + p.shape_notes : ''));
+    var tl = totalLine(list.concat(extras())); if (/^Subtotal/.test(tl)) lines.push(tl.replace(/\.$/, '') + ' (HST 13% is added on the quotation)');   /* round 6 (2-4 #10): the price they saw travels with the request */
     lines.push('Name: ' + p.name);
     if (p.company) lines.push('Company: ' + p.company);
     lines.push('Email: ' + p.email);
@@ -1195,12 +1227,19 @@
     return lines.join('\n').slice(0, 1800);
   }
   /* Round 2 A11: the fallback is kept in this tab's answers and painted again after a reload; one 44 px button, the address as text */
+  var SOFT_FAIL = 'Online quotations are not switched on yet.';   /* round 6 (2-4 #10): 404, 405 and 503 are "not on yet", never "broken" */
   function paintFail(msg) {
-    var e = document.getElementById('e-send');
-    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(mailBody());
+    var e = document.getElementById('e-send'), body = mailBody();
+    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(body);
     failedOnce = true; failMsg = msg || '';   /* round 1 A12: the email is now the main way; "Send request" becomes the secondary "Try again" */
-    e.innerHTML = esc(msg || 'We could not send your request.') + ' Your answers are still here. Email them to us with one tap, or try again. Our address: ' + esc(EMAIL) + '.' +
-      '<span class="q-mail"><a class="btn pri" href="' + esc(href) + '">Email my request instead</a></span>';
+    var soft = msg === SOFT_FAIL;
+    e.innerHTML = esc(msg || 'We could not send your request.') + (soft ? ' Tap below to email us your request; everything you typed is in it. Our address: ' : ' Your answers are still here. Email them to us with one tap, or try again. Our address: ') + esc(EMAIL) + '.' +
+      '<span class="q-mail"><a class="btn pri" href="' + esc(href) + '">Email my request instead</a>' +
+      (navigator.clipboard ? '<button type="button" class="btn" data-copy-req>Copy my request</button>' : '') + '</span>';
+    var cp = e.querySelector('[data-copy-req]');
+    if (cp) cp.addEventListener('click', function () {   /* a desktop with no mail app: the same text, ready to paste */
+      navigator.clipboard.writeText('To: ' + EMAIL + '\nSubject: Quote request\n\n' + body).then(function () { setLabel(cp, 'Copied'); }, function () { setLabel(cp, 'Could not copy'); });
+    });
     nextBtn.classList.remove('pri');
     setLabel(nextBtn.querySelector('.bt'), nextLabel(cur));
   }
@@ -1212,10 +1251,10 @@
     e.scrollIntoView({ block: 'center' });
     e.focus({ preventScroll: true });
   }
-  function done(id, p, q) {
+  function done(id, p, q, clientSent) {
     /* Round 3 C3, F9: the recap shows what was sent (the payload), the whole name as typed, and can be printed */
     var list = chosen(), wl = wrapLine();
-    var r = { id: id, email: p.email, name: p.name, date: nice(p.event_date), venue: [p.venue, p.city].filter(Boolean).join(', '), quote: q || null,
+    var r = { id: id, email: p.email, name: p.name, date: nice(p.event_date), venue: [p.venue, p.city].filter(Boolean).join(', '), quote: q || null, auto: !!p.auto_kept, client_sent: clientSent,
       items: itemsHtml(list, false), total: /^Subtotal/.test(totalLine(list.concat(extras()))) ? totalLine(list.concat(extras())) : '',   /* round 5 Q8 */
       wrap: hasWrap() ? (val('monogram') && !isFull() ? 'Monogram: ' + val('monogram') + ' · ' : '') + levelText() : '', company: p.company || '',   /* round 5 G9: the shape has its own row */
       shape: hasWrap() && (shapeCustom() || p.shape_notes) ? [shapeCustom() ? shapeText() : '', p.shape_notes || ''].filter(Boolean).join('. ') : '', phone: p.phone || '', notes: p.notes || '' };   /* round 4 V5 */
@@ -1234,7 +1273,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
         busy(false);
-        if (res.status >= 200 && res.status < 300 && res.j && res.j.ok) return done(res.j.id || '', body, res.j.quote);
+        if (res.status >= 200 && res.status < 300 && res.j && res.j.ok) return done(res.j.id || '', body, res.j.quote, res.j.client_sent);
         if (res.status === 400 && res.j && res.j.errors && res.j.errors.length) {
           var go = LAST;
           res.j.errors.forEach(function (er) { setErr(er.field, er.message); if (FIELD_STEP[er.field] != null) go = Math.min(go, FIELD_STEP[er.field]); });
@@ -1245,6 +1284,7 @@
           return;
         }
         if (res.status === 429) return failed('Too many requests from this connection. Please wait a few minutes.');
+        if (res.status === 404 || res.status === 405 || res.status === 503) return failed(SOFT_FAIL);
         failed();
       })
       .catch(function () { busy(false); failed(); });
