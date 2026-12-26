@@ -404,6 +404,15 @@ input[type=date]:focus-within,textarea:focus,input[type=date]:focus,input[type=t
 .bimg,.art.photo{position:relative;overflow:hidden;border-radius:var(--radius-sm);background:var(--ivory)}
 .bimg{aspect-ratio:3/2}
 .bimg img,.art.photo img{width:100%;height:100%;object-fit:cover}
+/* 2026-12-26: the home photo wall (dense, every tile labelled) */
+.wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:20px}
+.wtile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:10px;background:var(--ivory)}
+.wtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.wtile:hover img,.wtile:focus-visible img{transform:scale(1.04)}
+.wtile .ex{left:6px;top:6px;font-size:10.5px;padding:3px 8px}
+.wtile.big{grid-column:span 2;grid-row:span 2}
+@media (max-width:899px){.wtile:nth-child(n+8){display:none}}   /* phones: 7 tiles (the limit of 10 screens a page); the button opens the rest */
+@media (min-width:900px){.wall-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.wtile{border-radius:12px}.wtile .ex{font-size:12px;padding:4px 10px;left:8px;top:8px}}
 /* 2026-12-26: product pictures and clips at the top of the option cards (sign tiles, effect cards, floor sizes) */
 .card > .pmedia{grid-column:1/-1;aspect-ratio:16/9}   /* phones: shorter, keeps every page within its screen limit */
 @media (min-width:900px){.card > .pmedia{aspect-ratio:3/2}}
