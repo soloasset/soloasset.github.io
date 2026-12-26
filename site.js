@@ -356,7 +356,11 @@
     if (!v || !b) return;
     b.addEventListener('click', function () { fig._user = true; if (v.paused) vPlay(v, b); else vPause(v, b); });
   });
-  if (gVids.length && !RM.matches && 'IntersectionObserver' in window) {
+  /* 2026-12-26: the product clips on the option cards (.pmedia) get the same button and the same in-view play rule */
+  var pVids = [].slice.call(document.querySelectorAll('.pmedia')).filter(function (box) { return box.querySelector('video'); });
+  pVids.forEach(function (box) { box.appendChild(vButton(box.querySelector('video'))); });
+  var allVids = gVids.concat(pVids);
+  if (allVids.length && !RM.matches && 'IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var fig = e.target, v = fig.querySelector('video'), b = fig.querySelector('.vtog');
@@ -364,7 +368,7 @@
         else if (!v.paused) vPause(v, b);
       });
     }, { threshold: [0, 0.5] });
-    gVids.forEach(function (f) { vio.observe(f); });
+    allVids.forEach(function (f) { vio.observe(f); });
   }
   /* Round 5 M8: one "Pause videos" / "Play videos" control for every gallery clip (phones; the per-tile buttons hide under 200 px) */
   var vAll = document.querySelector('[data-vall]');
@@ -1323,4 +1327,15 @@
     });
   });
   var pr = document.querySelector('[data-print]'); if (pr) pr.addEventListener('click', function () { window.print(); });
+
+})();
+
+(function () {
+  /* 2026-12-26 (Zafar): the logo light follows the pointer; touch devices get the hover-less fade only. */
+  document.querySelectorAll('.logo').forEach(function (lg) {
+    lg.addEventListener('pointermove', function (e) {
+      var r = lg.getBoundingClientRect(); lg.style.setProperty('--mx', Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + '%'); lg.classList.add('lit');
+    });
+    lg.addEventListener('pointerleave', function () { lg.classList.remove('lit'); });
+  });
 })();

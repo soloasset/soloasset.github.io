@@ -26,7 +26,7 @@
   --font-display:"Jost","Jost Fallback","Segoe UI",Arial,sans-serif;
   --font-editorial:"Cormorant Garamond",Georgia,serif;
   --font-body:"Jost","Jost Fallback","Segoe UI",Arial,sans-serif;
-  --display-case:none; --display-weight:500; --display-track:-.03em;
+  --display-case:none; --display-weight:600; --display-track:-.025em;   /* 2026-12-26 Zafar: bolder, less soft */
   /* Shape */
   --radius:20px; --radius-lg:24px; --radius-sm:14px; --radius-input:12px;
   --btn-radius:999px; --btn-border:1.5px; --btn-track:0; --btn-case:none; --hair:1px;
@@ -122,8 +122,15 @@ input[type=date]:focus-within,textarea:focus,input[type=date]:focus,input[type=t
 .strip b{font-weight:600}
 .strip .dot{color:var(--text)}   /* round 4 D14: Charcoal dots (gold only at display sizes) */
 .top{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--line)}
-.logo{flex:0 0 auto;min-height:44px;display:flex;align-items:center}
-.logo img{height:auto}
+.logo{flex:0 0 auto;min-height:44px;display:flex;align-items:center;position:relative;--logo-w:120px;--mx:50%}
+.logo img{height:auto;width:var(--logo-w)}
+/* 2026-12-26 (Zafar): the lockup reacts to the mouse like the Save the Date wordmark. A gold light follows the pointer across the
+   letters, masked by the logo file itself (the file is never redrawn or recoloured); it fades out when the pointer leaves. */
+.logo::after{content:"";position:absolute;left:0;top:50%;width:var(--logo-w);height:calc(var(--logo-w)/3);transform:translateY(-50%);pointer-events:none;
+  -webkit-mask:url(img/sized/logo-horizontal.png) center/contain no-repeat;mask:url(img/sized/logo-horizontal.png) center/contain no-repeat;
+  background:var(--accent-strong);clip-path:circle(46px at var(--mx) 50%);opacity:0;transition:opacity .35s ease}   /* flat gold, a circle follows the pointer (the brand uses no gradients) */
+.logo:hover::after,.logo:focus-visible::after{opacity:1}
+.logo.lit::after{opacity:1}
 .nav-act{display:flex;align-items:center;gap:8px}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:600 15px/1 var(--font-body);color:var(--ink);cursor:pointer}
 .menu-btn svg{flex:0 0 18px;width:18px;height:18px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
@@ -397,6 +404,11 @@ input[type=date]:focus-within,textarea:focus,input[type=date]:focus,input[type=t
 .bimg,.art.photo{position:relative;overflow:hidden;border-radius:var(--radius-sm);background:var(--ivory)}
 .bimg{aspect-ratio:3/2}
 .bimg img,.art.photo img{width:100%;height:100%;object-fit:cover}
+/* 2026-12-26: product pictures and clips at the top of the option cards (sign tiles, effect cards, floor sizes) */
+.card > .pmedia{grid-column:1/-1;aspect-ratio:3/2}
+.pmedia video{width:100%;height:100%;object-fit:cover;display:block}
+.pmedia .ex{position:absolute;left:8px;top:8px}
+.pmedia .vtog{position:absolute;right:8px;bottom:8px;z-index:3}
 .design.photo .art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .vtog{font:inherit;display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--white);box-shadow:var(--cue-shadow);cursor:pointer}
 .vtog i{display:block;width:0;height:0;margin-left:3px;border-left:12px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -460,7 +472,6 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.015em}
 h1{text-wrap:balance}   /* round 2 C13 */
 /* Header: logo, Get a quote pill, Menu pill */
 .top > .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--nav-h)}
-.logo img{width:120px}
 .top .btn.sm{padding:10px 16px}
 .top .btn.sm::before{display:none}
 .top .btn.sm.has-items .bt{display:none}
@@ -515,7 +526,7 @@ h1{text-wrap:balance}   /* round 2 C13 */
 .fgrid{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .fgrid > :first-child{grid-column:1/-1}
 .foot .fcontact{margin-top:8px}
-.foot .logo img{width:140px}
+.foot .logo{--logo-w:140px}
 .foot .fbrand p{margin-top:12px;max-width:34ch}
 .foot .legal{margin-top:24px;padding-top:8px;flex-direction:column;align-items:flex-start}
 /* Sticky bar */
@@ -547,7 +558,7 @@ body.qs-on{padding-bottom:76px}
 @media (max-width:359px){.hero h1{font-size:32px}}   /* P6: 32 px only under 360 ("on the dance floor." keeps one line); 34 px from 360 up */
 /* PHONE: small and short screens only */
 @media (max-width:374px){
-  .logo img{width:99px}
+  .logo{--logo-w:99px}
   .top .btn.sm{padding:10px 13px;font-size:14.5px}
   .menu-btn{padding:0 14px}
   .menu-btn svg{display:none}
@@ -592,7 +603,7 @@ body.qs-on{padding-bottom:76px}
   .top .nav{justify-self:center}
   .nav-act{justify-self:end}
   .top .btn.sm .bt{display:inline-block;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .logo img{width:150px}
+  .logo{--logo-w:150px}
   .nav{display:flex;gap:2px;font-size:15.5px}
   .nav a{text-decoration:none;color:var(--text);padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
   .nav a:hover,.nav a[aria-current=page]{background:var(--ivory);color:var(--ink)}
