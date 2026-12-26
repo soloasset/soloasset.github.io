@@ -1,5 +1,3 @@
+# Preview copy of ballroomevents.ca; not for search engines
 User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://ballroomevents.ca/sitemap.xml
+Disallow: /
