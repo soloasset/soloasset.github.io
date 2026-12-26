@@ -416,6 +416,7 @@ input[type=date]:focus-within,textarea:focus,input[type=date]:focus,input[type=t
 /* 2026-12-26: product pictures and clips at the top of the option cards (sign tiles, effect cards, floor sizes) */
 .card > .pmedia{grid-column:1/-1;aspect-ratio:16/9}   /* phones: shorter, keeps every page within its screen limit */
 @media (min-width:900px){.card > .pmedia{aspect-ratio:3/2}}
+@media (max-width:899px){.card.size > .pmedia{display:none}}   /* phones: the hero and the design tiles already show the floor; keeps /floor-wraps within 10 screens */
 .pmedia video{width:100%;height:100%;object-fit:cover;display:block}
 .pmedia .ex{position:absolute;left:8px;top:8px}
 .pmedia .vtog{position:absolute;right:8px;bottom:8px;z-index:3}
