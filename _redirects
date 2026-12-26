@@ -1,0 +1,2 @@
+# Round 5 C11 (2026-12-11): no rules. The quote backend lives in Website/functions/ (outside the deploy root Site/),
+# so there is nothing to hide here; Cloudflare Pages accepts only 200 and 30x statuses in this file anyway.

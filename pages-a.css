@@ -1,0 +1,139 @@
+/* pages-a.css: page-specific rules of step-1 builder group A (rebuild 2026-12-11): index.html (body.pg-home) and floor-wraps.html (body.pg-fw).
+   Tokens only; no colour written here. Phone and desktop are separate designs: every PHONE rule sits inside @media (max-width:899px)
+   so desktop (900 px and up) stays pixel-identical to step 0; DESKTOP rules sit in the one @media (min-width:900px) block at the end. */
+
+/* ============ SHARED (floor-wraps only; home has no rule here so its desktop stays as step 0) ============ */
+.pg-fw .hero-sub{margin-top:14px;font-size:16px;line-height:1.45;font-weight:500;color:var(--ink);max-width:36ch}
+.pg-fw .fw-sub{margin:28px 0 12px}
+.pg-fw .levels li span{display:block}
+
+/* ============ PHONE (judged at 320, 360 and 390 wide) ============ */
+@media (max-width:899px){
+  /* round 5 E9: the four looks, two per row (round 2 C11 hid two) */
+  /* Round 2 C11 (to reach 9.5 screens): as on the signs page (C10), Most popular in full, the other two bundles as one-line rows.
+     Step E: home uses the same rows, so the three bundle stills fit inside the 10-screen limit */
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;padding:12px 12px 12px 16px}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag > *{grid-column:auto;grid-row:auto}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag > ul{display:none}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag h3{font-size:17px;line-height:1.25}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .price{display:block;border:0;padding:0}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .price b{font-size:20px}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .price :is(.sep,.save){display:none}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .btn{width:auto;min-height:44px;padding:8px 16px;font-size:15px}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .btn::before{display:none}
+  /* round 3 B5: "What is in it" opens the contents and the comparison; the button says "Choose this bundle" on its own line */
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag{grid-template-columns:minmax(0,1fr) auto}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag > :is(.bmore,.btn){grid-column:1/-1}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .bmore{display:block}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .btn{width:100%}
+  /* Step E: the rows carry their still as a 3:2 thumbnail at the start of the row, with the Example chip */
+  /* Round 5 B9: the rows drop their thumbnail (the chip covered most of it); the open Most popular card keeps its still.
+     B6/E5: under the name, what the bundle adds over Most popular and the short savings line (facts) */
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .bimg{display:none}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .brow-sub{display:block;grid-column:1;margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--text)}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .brow-sub span{display:block}
+  :is(.pg-home,.pg-fw) #bundles .bundle.notag .price{grid-column:2;grid-row:1/3;align-self:start}
+  /* Home and floor wraps: tighter vertical rhythm so the landing pages stay within 10 phone screens (content unchanged) */
+  .pg-home .sec,.pg-fw .sec{padding-bottom:40px}
+  .pg-home .sec-head,.pg-fw .sec-head{margin-bottom:20px}
+  .pg-home .sec-cta,.pg-fw .sec-cta{margin-top:20px}
+  .pg-home .final,.pg-fw .final{padding-block:48px}
+  .pg-home .grid,.pg-fw .grid{gap:12px}
+  .pg-home .card,.pg-fw .card{gap:12px}
+  /* Bundle cards: same contents, less air */
+  .pg-home .bundle ul,.pg-fw .bundle ul{gap:6px}
+  .pg-home .price b,.pg-fw .price b{font-size:32px}
+  .pg-home .price .save,.pg-fw .price .save{margin-top:6px}
+  /* Phone quote card (mock section 2b) */
+  .pg-home .qphone,.pg-fw .qphone{padding-bottom:40px}
+  .pg-home .qbody,.pg-fw .qbody{gap:14px}
+  /* Service cards: slimmer example art */
+  .pg-home .svc .art{aspect-ratio:3/1}
+  /* Panel: the three "includes" items already sit in one card (site.css); trim the inner padding */
+  .pg-home .panel{padding:24px 16px;gap:18px}
+  .pg-home .panel-grid .card{padding:14px 16px}
+  .pg-home .fit{gap:18px}
+}
+
+/* PHONE, floor wraps: the ad landing carries the most facts, so its cards are laid out tighter (content unchanged, each fact once) */
+@media (max-width:899px){
+  .pg-fw .sec{padding-bottom:32px}
+  .pg-fw .final{padding-block:40px}
+  .pg-fw .size-guide{margin-top:12px}
+  .pg-fw .sec-head{margin-bottom:16px}
+  /* round 1 C1: the hero is the shared full-screen hero with the cue; the phone card follows the bundles (shared .qphone rules above) */
+  .pg-fw .card{padding:16px}
+  /* Bundle cards: the two comparison facts share a line */
+  .pg-fw .bundle{gap:10px}
+  .pg-fw .bundle .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:12px}
+  .pg-fw .bundle .price b{flex-basis:100%}
+  .pg-fw .bundle .price .save{margin-top:2px}
+  /* Size cards: name and feet on the left, price on the right, button under */
+  .pg-fw .size{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px}
+  .pg-fw .size > *{grid-column:1/-1}
+  .pg-fw .size h3{grid-column:1;grid-row:1}
+  .pg-fw .size .feet{grid-column:1;grid-row:2}
+  .pg-fw .size .price{grid-column:2;grid-row:1/3;border-top:0;padding-top:0;align-self:start;text-align:right}
+  .pg-fw .size .price b{font-size:28px}
+  .pg-fw #size-full-colour .price{grid-column:1/-1;grid-row:2;text-align:left}   /* round 1 D6: Price on request under the title, full width */
+  .pg-fw #size-full-colour .feet{grid-row:3}
+  .pg-fw #size-full-colour .price b{font-size:18px;line-height:1.2}
+  .pg-fw .size .note{margin-bottom:4px}
+  /* Size guide: the drawing carries the feet; the list repeats the size cards, so phones show the drawing and the hint only */
+  .pg-fw .size-guide svg{max-width:240px}
+  .pg-fw .size-guide .opts-list{display:none}
+  .pg-fw .size-guide h3{text-align:center}
+  /* Shapes and print levels */
+  .pg-fw .shapes{gap:0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--card-shadow)}
+  .pg-fw .shapes .card{gap:8px;border:0;border-radius:0;box-shadow:none;background:none}
+  .pg-fw .shapes .card + .card{border-top:1px solid var(--line)}
+  .pg-fw .fw-sub{margin:20px 0 8px}
+  .pg-fw .levels li{padding:8px 0}
+  /* Example designs: slimmer art */
+  .pg-fw .design .art{aspect-ratio:3/2}
+}
+
+/* Round 3 C13: the featured tag sits above the bundle name on phones, as on home (the 375-899 "tag beside the name" rule is gone) */
+
+/* PHONE, narrow (320-374 wide): text wraps more here, so the rhythm tightens a step further (content unchanged) */
+@media (max-width:374px){
+  .pg-home .sec,.pg-fw .sec{padding-bottom:32px}
+  .pg-home .sec-head,.pg-fw .sec-head{margin-bottom:16px}
+  .pg-home .card,.pg-fw .card{padding:16px 14px}
+  .pg-home .qphone .dots,.pg-fw .qphone .dots{display:none}
+  .pg-home .final,.pg-fw .final{padding-block:40px}
+  .pg-home .panel{padding:20px 14px}
+  .pg-home .panel-grid .card{padding:12px 14px;gap:6px}
+  .pg-home .foot,.pg-fw .foot{padding-top:32px}
+  .pg-fw .hero-lead{font-size:18px;margin-top:12px}
+  .pg-fw .bundle ul{gap:4px}
+  .pg-fw .size .feet b{font-size:18px}
+  .pg-fw .design .art{aspect-ratio:2/1}
+  .pg-fw .steps{gap:16px}
+  .pg-fw .levels li{padding:6px 0}
+}
+
+/* ============ DESKTOP (900 px and up; judged at 1366 and 1920) ============ */
+@media (min-width:900px){
+  .pg-fw .hero h1{max-width:20ch}   /* round 1 D4: the longer gold line keeps the hero inside 1366 x 768 */
+  .pg-fw .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .pg-fw .size-guide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);max-width:1080px;margin-inline:auto}
+  .pg-fw .size-guide svg{max-width:320px}
+  .pg-fw .fw-sub,.pg-fw .levels{max-width:760px;margin-inline:auto}
+  .pg-fw .fw-sub{margin-top:40px}
+}
+
+/* round 3 D1/C12/C17: the longer home lead runs a little wider on phones so the cue stays on the first screen */
+@media (max-width:899px){.pg-home .hero-lead{max-width:34ch}}
+
+/* Round 5 (2026-12-11), phone: feet and sq ft on one line (E20), the render lead tile wide and short (E9), the four looks two per row */
+@media (max-width:899px){
+  .pg-fw .size .feet b{font-size:16px;white-space:nowrap}
+  .pg-fw .look-lead .art img{aspect-ratio:2/1}
+  .pg-fw .look-lead{margin-bottom:10px}
+  .pg-fw .fw-between{margin-top:10px;font-size:14.5px}
+  .pg-fw .look-lead figcaption{display:none}   /* the chip says Render; the hero caption says the full line once */
+  .pg-fw .sec{padding-bottom:26px}
+  .pg-fw .sec.tight{padding-top:4px}
+  .pg-fw .sec-cta{margin-top:16px}
+}

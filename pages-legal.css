@@ -1,0 +1,89 @@
+/* Legal pages only (terms, privacy, cancellation, cookies; built by build-all.py from Copy/legal/*.md). Rebuild step 1, group D (2026-12-11).
+   Tokens from site.css only; no colour, font or shape is written here. PHONE is the base; DESKTOP is one @media (min-width:900px) block.
+   Look: white page; the calm band (eyebrow, headline, one lead, the "Last updated" pill) on the same Ivory wash as the home hero;
+   a readable measure (72 characters), 16 px body, headings on the Jost scale, the "In plain words" summary as an Ivory note box. */
+
+/* ============ SHARED (look only) ============ */
+.legal-head{position:relative;isolation:isolate;overflow-x:clip;clip-path:inset(0 0 -120px 0)}   /* round 2 C1 */
+.legal-head::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--ivory);border-radius:50%;filter:blur(56px)}
+.legal-head .ed{font-family:var(--font-body);font-style:normal;font-weight:400;line-height:1.45;color:var(--text);text-wrap:pretty}   /* round 5 M18: Jost (Cormorant only in a hero lead or pull quote) */
+.legal-head .updated{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border:1px solid var(--line);border-radius:var(--btn-radius);background:var(--white);
+  font-size:14px;font-weight:500;color:var(--ink)}
+.legal-head .updated::before{content:"\2726";color:var(--accent-strong)}
+.legal-body{max-width:72ch}
+.legal-body h2{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:-.02em;line-height:1.2;max-width:none;scroll-margin-top:96px;text-wrap:balance}
+.legal-body p,.legal-body li{font-size:16px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+.legal-body p{margin:0 0 12px}
+.legal-body ul,.legal-body ol{margin:0 0 14px;padding-left:22px}
+.legal-body li{margin-bottom:6px}
+.legal-body li::marker{color:var(--accent-strong)}
+.legal-body ul ul{margin-top:6px;margin-bottom:0}
+.legal-body strong{color:var(--ink)}
+.legal-body a{text-underline-offset:3px;text-decoration-color:var(--accent-strong)}
+.legal-body a[href^="mailto:"]{display:inline-block;padding-block:10px;margin-block:-10px}  /* round 3 F13: the email link is a 44 px target */
+.legal-body code{font:400 15px/1.4 var(--font-body);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--white)}
+/* "In plain words": the Ivory note box */
+.legal-body .legal-summary{background:var(--ivory);border-radius:var(--radius);margin-bottom:8px}
+.legal-body .legal-summary h2{margin:0 0 10px;font:500 12.5px/1.3 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.legal-body .legal-summary ul{margin-bottom:4px}
+.legal-body .legal-summary li{margin-bottom:8px}
+/* "On this page" (round 1 C10): desktop only, sticky in the right column */
+.legal-toc{display:none}
+.legal-toc h2{margin:0 0 8px;font:500 12.5px/1.3 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.legal-toc ul{list-style:none;margin:0;padding:0;display:grid}
+.legal-toc a{display:flex;align-items:center;min-height:44px;padding:4px 0 4px 14px;border-left:1px solid var(--line);font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none}
+.legal-toc a:hover{border-left-color:var(--accent-strong)}
+/* The refund wording the FAQ quotes */
+.legal-body .refund-wording{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:20px;padding-bottom:8px}
+.legal-body .refund-wording h2{margin-top:20px}
+/* Tables */
+.tbl{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.tbl table{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font:500 12.5px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--ivory)}
+.tbl td code{overflow-wrap:anywhere}
+.legal-body .sec-cta{margin-top:32px}
+
+/* ============ PHONE (base layout) ============ */
+.legal-head{padding-block:32px 28px;text-align:center}
+.legal-head::before{left:-20%;right:-20%;top:-50%;height:100%}
+.legal-head .wrap{display:flex;flex-direction:column;align-items:center}
+.legal-head .eyebrow{margin-bottom:14px}
+.legal-head h1{font-size:clamp(32px,8.6vw,40px);line-height:1.08;letter-spacing:-.035em;max-width:16ch}
+.legal-head .ed{margin-top:12px;font-size:18px;max-width:32ch;text-wrap:balance}   /* round 3 C11 */
+.legal-head .updated{margin-top:16px}
+.sec.legal{padding-block:8px 48px}
+.legal-body h2{font-size:22px;margin:30px 0 10px}
+.legal-body .legal-summary{padding:18px 18px 8px}
+/* Phones under 420 px: each table row becomes a block, each cell starts with its column name (round 2 G6) */
+@media (max-width:419px){
+  .tbl{overflow-x:visible}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border-bottom:0;padding:8px 14px}
+  .tbl tr td:first-child{padding-top:12px}
+  .tbl tr td:last-child{padding-bottom:12px}
+  .tbl td::before{content:attr(data-label);display:block;font:500 12.5px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+}
+
+/* ============ DESKTOP (one breakpoint: 900 px and up) ============ */
+@media (min-width:900px){
+  .legal-head{padding-block:64px 48px;text-align:left}   /* round 2 C9: the calm-band spec */   /* round 1 C5: the full wrap, left edge = the logo's edge */
+  .legal-head::before{left:auto;right:-30%;top:-60%;width:80%;height:150%}
+  .legal-head .wrap{align-items:flex-start}
+  .legal-head .eyebrow{margin-bottom:18px}
+  .legal-head h1{font-size:clamp(44px,4.4vw,64px);line-height:1.04;max-width:20ch}
+  .legal-head .ed{margin-top:18px;font-size:18px;max-width:44ch}
+  .legal-head .updated{margin-top:22px}
+  .sec.legal{padding-block:32px var(--sec-y)}
+  .legal-body h2{font-size:26px;margin:40px 0 12px}
+  .legal-body .legal-summary{padding:24px 28px 12px}
+  .legal-body .sec-cta{justify-content:flex-start}
+  .legal-head.hero .eyebrow{display:inline-flex}
+  .legal-body{max-width:64ch}   /* round 2 C9: 64 characters a line; "On this page" stays at the wrap edge */
+  .sec.legal .wrap{display:grid;grid-template-columns:minmax(0,64ch) minmax(220px,300px);justify-content:space-between;gap:clamp(40px,5vw,96px);align-items:start}
+  .legal-toc{display:block;position:sticky;top:calc(var(--nav-h) + 24px);max-height:calc(100vh - var(--nav-h) - 48px);overflow:auto}
+}
