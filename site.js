@@ -1000,7 +1000,7 @@
 
   function nextLabel(i) {
     if (i === 2 && onlySugg(chosen())) return (narrow.matches && form.getAttribute('data-keep-short')) || form.getAttribute('data-keep-label') || 'Next';   /* round 3 A0/A1: "Keep this bundle and continue" ("Keep it and continue" under 360 px) */
-    return i === LAST ? (failedOnce ? 'Try again' : 'Send request') : (returnTo !== null && i < returnTo && nextIdx(i) !== SHAPE ? 'Back to my details' : 'Next');
+    return i === LAST ? (failedOnce ? 'Try again' : 'See my quotation') : (returnTo !== null && i < returnTo && nextIdx(i) !== SHAPE ? 'Back to my details' : 'Next');
   }
   function show(i, focus, fromHistory) {
     cur = i; reached = Math.max(reached, i);
@@ -1059,6 +1059,9 @@
     var q = r.quote, tb = document.querySelector('[data-recap-totals]');
     document.querySelector('[data-thanks-date]').textContent = q && q.date ? nice(q.date) : r.date;
     var nb = document.querySelector('[data-thanks-nb]'); if (nb && q && q.not_booking_line) nb.textContent = q.not_booking_line;
+    var ma = document.querySelector('[data-mail-about]'); if (ma) ma.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quotation ' + r.id);   /* round 6 persuasion #14 */
+    var vd = document.querySelector('[data-qt="valid"]');
+    if (vd && q && q.date) { var vp = q.date.split('-'), vdt = new Date(+vp[0], +vp[1] - 1, +vp[2] + 14); vd.textContent = 'Prices held until ' + vdt.toLocaleDateString('en-CA', { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' }) + ' (14 calendar days).'; }
     if (q && q.lines) { r.items = linesHtml(q, r.auto); r.total = ''; r.wrap = ''; r.shape = ''; }   /* the wrap details already sit under their line */
     if (q && q.priced) {
       setText('[data-qt="subtotal"]', money2(q.subtotal)); setText('[data-qt="hst"]', q.hst_line || money2(q.hst)); setText('[data-qt="total"]', money2(q.total));
@@ -1306,7 +1309,7 @@
     if (suggest() && !typoStop) {   /* looks like a typo: stop once and offer the fix */
       typoStop = true;
       var sg = document.getElementById('email-sugg');
-      sg.insertAdjacentHTML('beforeend', ' <span>Or tap Send request again to keep it as typed.</span>');
+      sg.insertAdjacentHTML('beforeend', ' <span>Or tap See my quotation again to keep it as typed.</span>');
       sg.querySelector('button').focus();
       return;
     }

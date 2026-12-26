@@ -26,7 +26,7 @@
     <form id="quote" method="post" action="#" novalidate data-endpoint="/api/quote" data-email="contact@ballroomevents.ca" data-keep-label="Keep this bundle and continue" data-keep-short="Keep it and continue" data-sugg-label="Suggested" data-keep-bar="Keep it" data-open-line="Plus {n} we confirm by email: {names}.">
       <fieldset class="q-step">
         <legend tabindex="-1">When is your event?</legend>
-        <p class="lede">We are booking 2027 dates.</p>
+        <p class="lede">Four short questions, then your quotation shows on screen.</p>
         <div class="field"><label for="q-date">Event date</label><input type="date" id="q-date" name="event_date" min="2027-01-01" max="2099-12-31" data-from-words="January 1, 2027" required aria-describedby="h1 e-event_date"><p class="hint" id="h1">Choose the day. Any date from January 1, 2027.</p></div>
         <p class="err" id="e-event_date" role="alert"></p>
         <p class="hint q-prices">Floor wraps from $500<span data-bundle-note hidden> (medium with a small sign included: $1,000)</span>, welcome signs from $147, special effects from $247, before HST.</p>
@@ -152,6 +152,7 @@
           <tr class="q-total"><th scope="row" data-qt="total-label">Total</th><td data-qt="total"></td></tr>
         </tbody></table>
         <span class="sum-total" data-qt="open"></span>
+        <span class="sum-total" data-qt="valid"></span>
       </dd></div>
       <div data-recap-wrap hidden><dt>Floor wrap</dt><dd data-recap="wrap"></dd></div>
       <div data-recap-shape hidden><dt>Shape</dt><dd data-recap="shape"></dd></div>
@@ -170,7 +171,7 @@
       <li>We confirm this quotation, any item priced on request and the deposit by email from contact@ballroomevents.ca. Your date is held once the deposit is paid. Check your junk folder.</li>
       <li>For floor wraps and signs, you see a design proof (a preview of your design) before anything is printed.</li>
     </ol>
-    <div class="sec-cta"><button class="btn" type="button" data-print>Print or save this page</button><a class="btn" href="/"><span class="ar" aria-hidden="true">&larr;</span> Back to the home page</a></div>
+    <div class="sec-cta"><button class="btn" type="button" data-print>Print or save this page</button><a class="btn" data-mail-about href="mailto:contact@ballroomevents.ca">Email us about this quotation</a></div>
   </section>
 
 </div>
